@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Smart Crop Predictor by Code Spark - AI-Based Crop Recommendation for Farmers</title>
+    <meta name="description" content="Smart farming with AI technology by Code Spark. Get personalized crop recommendations based on soil conditions, climate data, and market trends for farmers in Jharkhand.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="demo-badge">SIH 2024 Demo</div>
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-seedling"></i> Smart Crop Predictor</h1>
+                <p>by Code Spark - AI-Based Crop Recommendation System</p>
+                <div class="language-selector">
+                    <select id="language-selector" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="ho">𑣍𑣉𑣞𑣀 (Santali)</option>
+                    </select>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active" data-en="Home" data-hi="होम" data-ho="𑣚𑣧𑣢">Home</a></li>
+                    <li><a href="#about" data-en="About" data-hi="हमारे बारे में" data-ho="𑣏𑣢𑣣𑣪𑣐 𑣚𑣜𑣪">About</a></li>
+                    <li><a href="#recommendation" data-en="Get Recommendation" data-hi="सिफारिश प्राप्त करें" data-ho="𑣇𑣤𑣞𑣇𑣩𑣦 𑣦𑣜𑣪">Get Recommendation</a></li>
+                    <li><a href="#tools" data-en="Tools" data-hi="उपकरण" data-ho="𑣊𑣮𑣥𑣡𑣨𑣞">Tools</a></li>
+                    <li><a href="#resources" data-en="Resources" data-hi="संसाधन" data-ho="𑣇𑣠𑣇𑣜𑣚𑣠">Resources</a></li>
+                    <li><a href="#contact" data-en="Contact" data-hi="संपर्क" data-ho="𑣚𑣮𑣣𑣨𑣙">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container" id="main-content">
+            <div class="hero-content">
+                <h2 data-en="Smart Farming with AI Technology" data-hi="एआई तकनीक के साथ स्मार्ट खेती" data-ho="𑣄𑣋𑣖 𑣔𑣞𑣞𑣀 𑣞𑣞𑣊 𑣇𑣞𑣋𑣞">Smart Farming with AI Technology</h2>
+                <p data-en="Get personalized crop recommendations based on soil conditions, climate data, and market trends. Empowering farmers in Jharkhand with cutting-edge technology for better harvests." data-hi="मिट्टी की स्थिति, जलवायु डेटा और बाजार के रुझान के आधार पर व्यक्तिगत फसल सिफारिशें प्राप्त करें। बेहतर फसल के लिए अत्याधुनिक तकनीक के साथ झारखंड में किसानों को सशक्त बनाना।" data-ho="𑣃𑣩𑣖 𑣊𑣀 𑣔𑣇𑣞𑣇, 𑣎𑣞𑣇𑣊𑣞𑣖 𑣞𑣞𑣊 𑣌𑣞𑣖 𑣋𑣞𑣇 𑣞𑣋 𑣔𑣞𑣇𑣋 𑣇𑣞𑣚𑣩">Get personalized crop recommendations based on soil conditions, climate data, and market trends. Empowering farmers in Jharkhand with cutting-edge technology for better harvests.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">10,000+</span>
+                        <span class="stat-label" data-en="Farmers Helped" data-hi="किसानों की मदद की" data-ho="𑣚𑣜𑣧𑣞𑣠 𑣮𑣃𑣟𑣞𑣐">Farmers Helped</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <span class="stat-label" data-en="Accuracy Rate" data-hi="सटीकता दर" data-ho="𑣴𑣤𑣁 𑣞𑣜">Accuracy Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label" data-en="Districts Covered" data-hi="जिले कवर किए गए" data-ho="𑣆𑣤𑣩𑣞 𑣃𑣞𑣕𑣞𑣐">Districts Covered</span>
+                    </div>
+                </div>
+                <a href="#recommendation" class="btn btn-primary" data-en="Get Started" data-hi="शुरू करें" data-ho="𑣊𑣆𑣡𑣨">Get Started <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Smart Farming with Technology" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title" data-en="About Our System" data-hi="हमारे सिस्टम के बारे में" data-ho="𑣟𑣁𑣡𑣟 𑣇𑣤𑣊𑣧𑣜𑣪 𑣆𑣞𑣐">About Our System</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-en="Smart Crop Predictor by Code Spark is an AI-powered crop recommendation system designed to help farmers in Jharkhand make informed decisions about which crops to plant. By analyzing various parameters such as soil composition, climate conditions, and market trends, our system provides personalized recommendations to maximize yield and profit." data-hi="कोड स्पार्क द्वारा स्मार्ट क्रॉप प्रेडिक्टर एक एआई-संचालित फसल सिफारिश प्रणाली है जो झारखंड के किसानों को कौन सी फसल लगानी है इसके बारे में सूचित निर्णय लेने में मदद करने के लिए डिज़ाइन की गई है। मिट्टी की संरचना, जलवायु परिस्थितियों और बाजार के रुझान जैसे विभिन्न मापदंडों का विश्लेषण करके, हमारी प्रणाली उपज और लाभ को अधिकतम करने के लिए व्यक्तिगत सिफारिशें प्रदान करती है।" data-ho="𑣇𑣩𑣚 𑣊𑣋𑣚 𑣚𑣞𑣖 𑣊𑣉𑣞𑣘𑣧 𑣇𑣘𑣚 𑣚𑣘𑣩𑣚𑣊𑣚 𑣞 𑣄𑣋 𑣊𑣞𑣘𑣞𑣉 𑣞𑣊 𑣞𑣀 𑣎𑣞𑣋 𑣞𑣊 𑣞𑣀 𑣄𑣩𑣅 𑣞𑣌𑣀 𑣓𑣋 𑣞𑣘">Smart Crop Predictor by Code Spark is an AI-powered crop recommendation system designed to help farmers in Jharkhand make informed decisions about which crops to plant. By analyzing various parameters such as soil composition, climate conditions, and market trends, our system provides personalized recommendations to maximize yield and profit.</p>
+                    <p>This initiative is supported by the Government of Jharkhand to promote sustainable agriculture and improve farmers' livelihoods.</p>
+                </div>
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-microscope"></i>
+                        <h3 data-en="Soil Analysis" data-hi="मिट्टी विश्लेषण" data-ho="𑣃𑣩𑣖 𑣞𑣘𑣞𑣇">Soil Analysis</h3>
+                        <p data-en="Recommendations based on soil type, pH, and nutrient content" data-hi="मिट्टी के प्रकार, pH, और पोषक तत्व के आधार पर सिफारिशें" data-ho="𑣃𑣩𑣖 𑣞𑣥𑣞𑣐, pH, 𑣞𑣜 𑣮𑣦𑣙𑣀 𑣞𑣝𑣞𑣐 𑣂𑣠 𑣇𑣤𑣞𑣇">Recommendations based on soil type, pH, and nutrient content</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                        <h3 data-en="Climate Data" data-hi="जलवायु डेटा" data-ho="𑣆𑣩𑣚𑣮𑣇𑣨 𑣞𑣞𑣇𑣞">Climate Data</h3>
+                        <p data-en="Considers local weather patterns and seasonal variations" data-hi="स्थानीय मौसम पैटर्न और मौसमी बदलाव पर विचार करता है" data-ho="𑣛𑣞𑣁𑣤𑣇 𑣮𑣴𑣊𑣪 𑣩𑣤𑣇𑣠𑣞 𑣞𑣜 𑣮𑣴𑣊𑣪𑣤 𑣂𑣞𑣩𑣁">Considers local weather patterns and seasonal variations</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3 data-en="Market Analysis" data-hi="बाजार विश्लेषण" data-ho="𑣃𑣞𑣉𑣞𑣖 𑣞𑣘𑣞𑣇">Market Analysis</h3>
+                        <p data-en="Incorporates current market demand and price trends" data-hi="वर्तमान बाजार मांग और मूल्य रुझान को शामिल करता है" data-ho="𑣃𑣞𑣉𑣞𑣖 𑣞𑣀 𑣄𑣩𑣇 𑣙𑣞𑣇 𑣞𑣊 𑣃𑣞𑣉𑣞𑣖 𑣞𑣘𑣞𑣇 𑣌𑣞𑣉">Incorporates current market demand and price trends</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-robot"></i>
+                        <h3 data-en="AI Technology" data-hi="एआई तकनीक" data-ho="AI 𑣇𑣥𑣡𑣨𑣞">AI Technology</h3>
+                        <p data-en="Powered by advanced machine learning algorithms" data-hi="उन्नत मशीन लर्निंग एल्गोरिदम द्वारा संचालित" data-ho="𑣁𑣠𑣁𑣮𑣠 𑣮𑣞𑣀𑣤𑣠 𑣇𑣞𑣇𑣞𑣵 𑣞𑣜𑣪 𑣚𑣩𑣪𑣂𑣞𑣜𑣧">Powered by advanced machine learning algorithms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recommendation" class="recommendation">
+        <div class="container">
+            <h2 class="section-title" data-en="Get Your Crop Recommendation" data-hi="अपनी फसल की सिफारिश प्राप्त करें" data-ho="𑣁𑣥𑣠𑣞𑣎 𑣞𑣋 𑣇𑣤𑣞𑣇 𑣞𑣵">Get Your Crop Recommendation</h2>
+            <div class="recommendation-content">
+                <div class="input-form">
+                    <div class="form-header">
+                        <h3 data-en="Farm Details" data-hi="फार्म विवरण" data-ho="𑣃𑣞𑣖𑣪 𑣞𑣝𑣤𑣝𑣄">Farm Details</h3>
+                        <p data-en="Provide your farm information for personalized recommendations" data-hi="व्यक्तिगत सिफारिशों के लिए अपनी फार्म की जानकारी प्रदान करें" data-ho="𑣞𑣎 𑣇𑣞𑣐𑣟𑣤𑣚 𑣇𑣤𑣞𑣇 𑣞𑣎 𑣅𑣬 𑣁𑣥𑣠𑣞𑣎 𑣃𑣞𑣖𑣪 𑣅𑣇 𑣞𑣠𑣞">Provide your farm information for personalized recommendations</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                    </div>
+                    <form id="crop-form">
+                        <div class="form-group">
+                            <label for="location" data-en="Location (District)" data-hi="स्थान (जिला)" data-ho="𑣎𑣞𑣎𑣞𑣀 (𑣆𑣤𑣩𑣞)">Location (District)</label>
+                            <select id="location" required>
+                                <option value="" disabled selected data-en="Select your district" data-hi="अपना जिला चुनें" data-ho="𑣁𑣥𑣠𑣞𑣎 𑣆𑣤𑣩𑣞 𑣅𑣬𑣀">Select your district</option>
+                                <option value="ranchi">Ranchi</option>
+                                <option value="jamshedpur">Jamshedpur</option>
+                                <option value="dhanbad">Dhanbad</option>
+                                <option value="bokaro">Bokaro</option>
+                                <option value="hazaribagh">Hazaribagh</option>
+                                <option value="deoghar">Deoghar</option>
+                                <option value="giridih">Giridih</option>
+                                <option value="dumka">Dumka</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="soil-type" data-en="Soil Type" data-hi="मिट्टी का प्रकार" data-ho="𑣃𑣩𑣖 𑣞𑣥𑣞𑣰">Soil Type</label>
+                            <select id="soil-type" required>
+                                <option value="" disabled selected data-en="Select soil type" data-hi="मिट्टी का प्रकार चुनें" data-ho="𑣃𑣩𑣖 𑣞𑣥𑣞𑣰 𑣅𑣬𑣀">Select soil type</option>
+                                <option value="clay">Clay</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="loamy">Loamy</option>
+                                <option value="silty">Silty</option>
+                                <option value="peaty">Peaty</option>
+                                <option value="chalky">Chalky</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="soil-ph" data-en="Soil pH" data-hi="मिट्टी pH" data-ho="𑣃𑣩𑣖 pH">Soil pH</label>
+                            <input type="range" id="soil-ph" min="0" max="14" step="0.1" value="7">
+                            <div class="range-value"><span id="ph-value">7.0</span></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="area" data-en="Land Area (in acres)" data-hi="भूमि क्षेत्र (एकड़ में)" data-ho="𑣂𑣨𑣮𑣄 𑣉𑣞𑣞b (𑣄𑣋𑢬 𑣤𑣜)">Land Area (in acres)</label>
+                            <input type="number" id="area" min="0.1" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="irrigation" data-en="Irrigation Facility" data-hi="सिंचाई सुविधा" data-ho="𑣈𑣤𑣀𑣇𑣞𑣀 𑣈𑣨𑣕𑣄𑣙𑣞">Irrigation Facility</label>
+                            <div class="radio-group">
+                                <input type="radio" id="irrigation-yes" name="irrigation" value="yes" required>
+                                <label for="irrigation-yes" data-en="Yes" data-hi="हाँ" data-ho="𑣉𑣞𑣀">Yes</label>
+                                <input type="radio" id="irrigation-no" name="irrigation" value="no">
+                                <label for="irrigation-no" data-en="No" data-hi="नहीं" data-ho="𑣜𑣞𑣎𑣞">No</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="season" data-en="Planting Season" data-hi="बुआई का मौसम" data-ho="𑣅𑣩𑣆𑣀 𑣮𑣔𑣈𑣩𑣪">Planting Season</label>
+                            <select id="season" required>
+                                <option value="" disabled selected data-en="Select season" data-hi="मौसम चुनें" data-ho="𑣮𑣔𑣈𑣩𑣪 𑣅𑣬𑣀">Select season</option>
+                                <option value="kharif" data-en="Kharif (Monsoon)" data-hi="खरीफ (मानसून)" data-ho="𑣎𑣰𑣞𑣰𑣄𑢿 (𑣮𑣞𑣀𑣈𑣩𑣀)">Kharif (Monsoon)</option>
+                                <option value="rabi" data-en="Rabi (Winter)" data-hi="रबी (सर्दी)" data-ho="𑣰𑣞𑣄 (𑣈𑣝𑣞𑣄)">Rabi (Winter)</option>
+                                <option value="zaid" data-en="Zaid (Summer)" data-hi="जायद (गर्मी)" data-ho="𑣆𑣞𑣯𑣞 (𑣇𑣝𑣮𑣄)">Zaid (Summer)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit">
+                            <i class="fas fa-brain"></i>
+                            <span data-en="Analyze with AI" data-hi="AI के साथ विश्लेषण करें" data-ho="AI 𑣞𑣜 𑣈𑣞𑣎 𑣞𑣘𑣞𑣇">Analyze with AI</span>
+                            <div class="btn-loading">
+                                <div class="spinner-small"></div>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+                <div class="result-section" id="result-section">
+                    <div class="result-header">
+                        <h3 data-en="Your AI-Powered Recommendation" data-hi="आपकी AI-संचालित सिफारिश" data-ho="𑣁𑣥𑣠𑣞𑣎 AI-𑣈𑣞𑣀𑣇𑣞𑣩𑣄𑣎 𑣈𑣄𑣯𑣞𑣰𑣄𑣏">Your AI-Powered Recommendation</h3>
+                        <p data-en="Based on advanced machine learning analysis of your farm data" data-hi="आपके फार्म डेटा के उन्नत मशीन लर्निंग विश्लेषण के आधार पर" data-ho="𑣁𑣥𑣠𑣞𑣎 𑣃𑣞𑣖𑣪 𑣞𑣞𑣇𑣞 𑣞𑣇 𑣁𑣈𑣇𑣞𑣠𑣞𑣄 𑣮𑣞𑣏𑣄𑣀 𑣇𑣮𑣞𑣆𑣄𑣋𑣇 𑣞𑣘𑣞𑣇">Based on advanced machine learning analysis of your farm data</p>
+                    </div>
+                    <div class="loader" id="loader">
+                        <div class="spinner"></div>
+                        <p data-en="Analyzing data..." data-hi="डेटा का विश्लेषण हो रहा है..." data-ho="𑣞𑣞𑣇𑣞 𑣞𑣘𑣞𑣇 𑣉𑣞𑣞𑣞𑣫...">Analyzing data...</p>
+                    </div>
+                    <div class="results" id="results">
+                        <!-- Results will be displayed here via JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <h2 class="section-title" data-en="Advanced Farming Tools" data-hi="उन्नत कृषि उपकरण" data-ho="𑣁𑣠𑣁𑣮𑣠 𑣚𑣜𑣇𑣤 𑣊𑣮𑣥𑣡𑣨𑣞">Advanced Farming Tools</h2>
+            <div class="tools-grid">
+                <div class="tool-card" id="profit-calculator">
+                    <div class="tool-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 data-en="Profit Calculator" data-hi="लाभ कैल्कुलेटर" data-ho="𑣇𑣞𑣂 𑣅𑣤𑣚𑣋𑣨𑣉𑣧𑣞𑣐">Profit Calculator</h3>
+                    <p data-en="Calculate potential profits and ROI for different crops based on your land size and investment capacity." data-hi="आपके भूमि आकार और निवेश क्षमता के आधार पर विभिन्न फसलों के लिए संभावित लाभ और ROI की गणना करें।" data-ho="𑣁𑣥𑣠𑣞𑣎 𑣂𑣨𑣰𑣤 𑣞𑣜 𑣠𑣤𑣮𑣧𑣞𑣂 𑣮𑣞𑣮𑣞 𑣂𑣠 𑣮𑣤𑣂 𑣞𑣋 𑣇𑣞𑣂">Calculate potential profits and ROI for different crops based on your land size and investment capacity.</p>
+                    <button class="btn btn-primary" onclick="openProfitCalculator()" data-en="Calculate Profits" data-hi="लाभ की गणना करें" data-ho="𑣇𑣞𑣂 𑣋𑣤𑣚𑣋𑣨𑣉">Calculate Profits</button>
+                </div>
+                
+                <div class="tool-card" id="crop-comparison">
+                    <div class="tool-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3 data-en="Crop Comparison" data-hi="फसल तुलना" data-ho="𑣞𑣋 𑣇𑣨𑣰𑣞">Crop Comparison</h3>
+                    <p data-en="Compare multiple crops side-by-side to make informed decisions about what to plant." data-hi="क्या लगाना है इसके बारे में सूचित निर्णय लेने के लिए कई फसलों की तुलना करें।" data-ho="𑣎𑣞𑣂 𑣅𑣬𑣞𑣠 𑣅𑣩𑣜𑣠 𑣞𑣋 𑣇𑣨𑣰𑣞">Compare multiple crops side-by-side to make informed decisions about what to plant.</p>
+                    <button class="btn btn-primary" onclick="openCropComparison()" data-en="Compare Crops" data-hi="फसलों की तुलना करें" data-ho="𑣞𑣋 𑣇𑣨𑣰𑣞">Compare Crops</button>
+                </div>
+                
+                <div class="tool-card" id="growth-timeline">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-en="Growth Timeline" data-hi="विकास समयरेखा" data-ho="𑣝𑣞𑣚𑣮 𑣊𑣧𑣞𑣇𑣆𑣞𑣠">Growth Timeline</h3>
+                    <p data-en="Visualize crop growth stages, key milestones, and optimal timing for farming activities." data-hi="फसल विकास के चरणों, मुख्य मील के पत्थर और खेती गतिविधियों के लिए इष्टतम समय को देखें।" data-ho="𑣞𑣋 𑣝𑣞𑣚𑣮 𑣚𑣜𑣐𑣞, 𑣮𑣨𑣬𑣎 𑣅𑣬𑣟𑣞𑣇, 𑣞𑣜 𑣚𑣜𑣇𑣤 𑣚𑣞𑣮 𑣞𑣎">Visualize crop growth stages, key milestones, and optimal timing for farming activities.</p>
+                    <button class="btn btn-primary" onclick="openGrowthTimeline()" data-en="View Timeline" data-hi="समयरेखा देखें" data-ho="𑣊𑣧𑣞𑣇𑣆𑣞𑣠 𑣞𑣵">View Timeline</button>
+                </div>
+                
+                <div class="tool-card" id="weather-integration">
+                    <div class="tool-icon">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 data-en="Weather Analytics" data-hi="मौसम विश्लेषण" data-ho="𑣮𑣴𑣊𑣪 𑣞𑣘𑣞𑣇">Weather Analytics</h3>
+                    <p data-en="Get weather-based recommendations and alerts for optimal planting and harvesting times." data-hi="इष्टतम बुआई और कटाई के समय के लिए मौसम आधारित सिफारिशें और अलर्ट प्राप्त करें।" data-ho="𑣅𑣋𑣬𑣞𑣎 𑣅𑣩𑣜𑣠 𑣞𑣜 𑣮𑣤𑣁𑣞𑣠 𑣞𑣎 𑣅𑣬 𑣮𑣴𑣊𑣪 𑣂𑣠 𑣇𑣤𑣞𑣇">Get weather-based recommendations and alerts for optimal planting and harvesting times.</p>
+                    <button class="btn btn-primary" onclick="openWeatherAnalytics()" data-en="Check Weather" data-hi="मौसम देखें" data-ho="𑣮𑣴𑣊𑣪 𑣞𑣵">Check Weather</button>
+                </div>
+                
+                <div class="tool-card" id="market-trends">
+                    <div class="tool-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-en="Market Trends" data-hi="बाजार रुझान" data-ho="𑣃𑣞𑣉𑣞𑣖 𑣰𑣞𑣀𑣟𑣞">Market Trends</h3>
+                    <p data-en="Access real-time market prices and demand forecasts to maximize your profits." data-hi="आपके मुनाफे को अधिकतम करने के लिए वास्तविक समय बाजार मूल्य और मांग पूर्वानुमान तक पहुंचें।" data-ho="𑣁𑣥𑣠𑣞𑣎 𑣇𑣞𑣂 𑣁𑣩𑣁𑣤𑣋𑣞𑣮 𑣅𑣬 𑢪𑣤𑣋𑣞𑣉 𑣃𑣞𑣉𑣞𑣖 𑣞𑣜 𑣶𑣞𑣀𑣨𑣚𑣞𑢧">Access real-time market prices and demand forecasts to maximize your profits.</p>
+                    <button class="btn btn-primary" onclick="openMarketTrends()" data-en="View Trends" data-hi="रुझान देखें" data-ho="𑣰𑣞𑣀𑣟𑣞 𑣞𑣵">View Trends</button>
+                </div>
+                
+                <div class="tool-card" id="expert-consultation">
+                    <div class="tool-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3 data-en="Expert Consultation" data-hi="विशेषज्ञ सलाह" data-ho="𑣱𑣤𑣁𑣠 𑣇𑣩ᱡ𑣞𑢹">Expert Consultation</h3>
+                    <p data-en="Connect with agricultural experts and extension officers for personalized guidance." data-hi="व्यक्तिगत मार्गदर्शन के लिए कृषि विशेषज्ञों और विस्तार अधिकारियों से जुड़ें।" data-ho="𑣱𑣤𑣁𑣠 𑣮𑣞𑣐𑣟𑣠𑣋𑣠 𑣅𑣬 𑣚𑣜𑣇𑣤 𑣱𑣤𑣁𑣠 𑣞𑣜 𑣲𑣤𑣊𑣧𑣞𑣐 𑣨𑣟𑣤𑣋𑣞𑣐">Connect with agricultural experts and extension officers for personalized guidance.</p>
+                    <button class="btn btn-primary" onclick="openExpertConsultation()" data-en="Consult Expert" data-hi="विशेषज्ञ से सलाह लें" data-ho="𑣱𑣤𑣁𑣠 𑣚𑣮 𑣇𑣩ᱡ𑣞">Consult Expert</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Tools Modals -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body">
+                <!-- Modal content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <h2 class="section-title" data-en="Farmer Resources & Education" data-hi="किसान संसाधन और शिक्षा" data-ho="𑣚𑣜𑣇𑣤 𑣇𑣠𑣇𑣜𑣚𑣠 𑣞𑣜 𑣌𑣤𑣌𑣤𑣋">Farmer Resources & Education</h2>
+            <p class="section-subtitle" data-en="Empowering farmers with knowledge and practical guidance for sustainable agriculture" data-hi="टिकाऊ कृषि के लिए ज्ञान और व्यावहारिक मार्गदर्शन के साथ किसानों को सशक्त बनाना" data-ho="𑣾𑣤𑢪𑣟𑣞𑣖 𑣚𑣜𑣇𑣤 𑣅𑣬 𑣌ᱩ𑣞𑣠 𑣞𑣜 𑣑𑣮𑣳𑣙𑣞𑣐𑣤𑣇 𑣮𑣞𑣐𑣟𑣠𑣋𑣠">Empowering farmers with knowledge and practical guidance for sustainable agriculture</p>
+            
+            <div class="resources-grid">
+                <div class="resource-category">
+                    <div class="category-header">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Farming Guides</h3>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="resource-content">
+                                <h4>Complete Rice Cultivation Guide</h4>
+                                <p>Comprehensive guide covering seed selection to harvest</p>
+                                <a href="#" class="resource-link">Download PDF</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="resource-content">
+                                <h4>Organic Farming Practices</h4>
+                                <p>Learn sustainable farming without harmful chemicals</p>
+                                <a href="#" class="resource-link">Download PDF</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <div class="resource-content">
+                                <h4>Pest Management Handbook</h4>
+                                <p>Identify and control common crop pests effectively</p>
+                                <a href="#" class="resource-link">Download PDF</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-category">
+                    <div class="category-header">
+                        <i class="fas fa-play-circle"></i>
+                        <h3>Video Tutorials</h3>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <i class="fas fa-video"></i>
+                            <div class="resource-content">
+                                <h4>Modern Irrigation Techniques</h4>
+                                <p>Learn water-efficient irrigation methods</p>
+                                <a href="#" class="resource-link">Watch Video</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-video"></i>
+                            <div class="resource-content">
+                                <h4>Soil Testing and Analysis</h4>
+                                <p>How to test soil quality at home</p>
+                                <a href="#" class="resource-link">Watch Video</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-video"></i>
+                            <div class="resource-content">
+                                <h4>Crop Rotation Benefits</h4>
+                                <p>Maximize soil health with proper rotation</p>
+                                <a href="#" class="resource-link">Watch Video</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-category">
+                    <div class="category-header">
+                        <i class="fas fa-users"></i>
+                        <h3>Community Forum</h3>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <i class="fas fa-comments"></i>
+                            <div class="resource-content">
+                                <h4>Ask the Community</h4>
+                                <p>Get answers from experienced farmers</p>
+                                <a href="#" class="resource-link">Join Discussion</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-handshake"></i>
+                            <div class="resource-content">
+                                <h4>Local Farmer Groups</h4>
+                                <p>Connect with farmers in your area</p>
+                                <a href="#" class="resource-link">Find Groups</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-medal"></i>
+                            <div class="resource-content">
+                                <h4>Success Stories</h4>
+                                <p>Learn from successful farming experiences</p>
+                                <a href="#" class="resource-link">Read Stories</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="resource-category">
+                    <div class="category-header">
+                        <i class="fas fa-newspaper"></i>
+                        <h3>Latest Updates</h3>
+                    </div>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <i class="fas fa-newspaper"></i>
+                            <div class="resource-content">
+                                <h4>Agricultural News</h4>
+                                <p>Stay updated with latest farming news</p>
+                                <a href="#" class="resource-link">Read News</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="resource-content">
+                                <h4>Market Reports</h4>
+                                <p>Weekly market analysis and trends</p>
+                                <a href="#" class="resource-link">View Reports</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <i class="fas fa-bell"></i>
+                            <div class="resource-content">
+                                <h4>Weather Alerts</h4>
+                                <p>Get notified about weather changes</p>
+                                <a href="#" class="resource-link">Enable Alerts</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="farming-tips">
+                <h3>Daily Farming Tips</h3>
+                <div class="tips-carousel">
+                    <div class="tip-card active">
+                        <i class="fas fa-lightbulb"></i>
+                        <h4>Soil Health</h4>
+                        <p>Test your soil pH every season. Most crops prefer a pH between 6.0-7.5 for optimal nutrient absorption.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-tint"></i>
+                        <h4>Water Management</h4>
+                        <p>Early morning watering reduces evaporation and helps plants absorb water more efficiently.</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-bug"></i>
+                        <h4>Natural Pest Control</h4>
+                        <p>Neem oil spray is an effective organic solution for controlling common garden pests.</p>
+                    </div>
+                </div>
+                <div class="tips-navigation">
+                    <button class="tip-nav prev" onclick="previousTip()">&lt;</button>
+                    <div class="tip-indicators">
+                        <span class="indicator active" onclick="showTip(0)"></span>
+                        <span class="indicator" onclick="showTip(1)"></span>
+                        <span class="indicator" onclick="showTip(2)"></span>
+                    </div>
+                    <button class="tip-nav next" onclick="nextTip()">&gt;</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="success-stories" class="success-stories">
+        <div class="container">
+            <h2 class="section-title" data-en="Farmer Success Stories" data-hi="किसान सफलता की कहानियां" data-ho="𑣚𑣜𑣇𑣤 𑣊𑣥𑣜𑣩 𑣋𑣞𑣟𑣞𑣠𑣤">Farmer Success Stories</h2>
+            <p class="section-subtitle" data-en="Real farmers, real results. See how Smart Crop Predictor by Code Spark has transformed farming practices across Jharkhand" data-hi="वास्तविक किसान, वास्तविक परिणाम। देखिए कि कोड स्पार्क द्वारा स्मार्ट क्रॉप प्रेडिक्टर ने झारखंड में खेती प्रथाओं को कैसे बदला है" data-ho="𑢪𑣆𑣪 𑣚𑣜𑣇𑣤, 𑢪𑣆𑣪 𑣮𑣤𑣠𑣟𑣞𑣦ᱚ">Real farmers, real results. See how Smart Crop Predictor by Code Spark has transformed farming practices across Jharkhand</p>
+            
+            <div class="success-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">15,000+</span>
+                        <span class="stat-label" data-en="Farmers Registered" data-hi="पंजीकृत किसान" data-ho="𑣚𑣜𑣇𑣤 𑣠𑣦𑣤𑣚𑣧𑣞𑣐">Farmers Registered</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">35%</span>
+                        <span class="stat-label" data-en="Average Yield Increase" data-hi="औसत उत्पादन वृद्धि" data-ho="𑣺𑣊𑣧𑣜𑣘 𑣞𑣘𑣚𑣋𑣞𑣠">Average Yield Increase</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">₹50,000</span>
+                        <span class="stat-label" data-en="Average Income Boost" data-hi="औसत आय वृद्धि" data-ho="𑣺𑣊𑣧𑣜𑣘 𑣞𑣆 𑣞𑣘𑣚𑣋𑣞𑣠">Average Income Boost</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-number">4.8/5</span>
+                        <span class="stat-label" data-en="User Satisfaction" data-hi="उपयोगकर्ता संतुष्टि" data-ho="𑣅𑣥𑣦𑣨𑣚𑣡𑣢𑣞 𑣊𑣠𑣜𑣨𑣁">User Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #2e7d32; color: white; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem;">RK</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Rajesh Kumar</h4>
+                            <p>Rice Farmer, Ranchi</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <h3>"KrishiSalah transformed my farming approach"</h3>
+                        <p>"Using KrishiSalah's AI recommendations, I switched from traditional wheat farming to rice cultivation. The system analyzed my soil conditions and suggested the perfect rice variety. My yield increased by 40% and income doubled in just one season!"</p>
+                        <div class="success-metrics">
+                            <div class="metric">
+                                <span class="metric-value">40%</span>
+                                <span class="metric-label">Yield Increase</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-value">2x</span>
+                                <span class="metric-label">Income Growth</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #4caf50; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">PS</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Priya Sharma</h4>
+                            <p>Vegetable Farmer, Jamshedpur</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"The crop comparison tool helped me choose tomatoes over potatoes. Best decision ever! The market trends were spot on."</p>
+                        <div class="success-highlight">
+                            <span>₹75,000 profit in 3 months</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #8bc34a; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">AS</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Amit Singh</h4>
+                            <p>Mixed Farming, Dhanbad</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Weather integration feature saved my crops from unexpected rain. The alerts came just in time!"</p>
+                        <div class="success-highlight">
+                            <span>Prevented ₹2L loss</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #2e7d32; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">ST</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Sunita Tiwari</h4>
+                            <p>Organic Farmer, Bokaro</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Expert consultation feature connected me with Dr. Sharma. Her guidance on organic farming methods was invaluable."</p>
+                        <div class="success-highlight">
+                            <span>Certified organic farm</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #4caf50; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">MG</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Mukesh Gupta</h4>
+                            <p>Sugarcane Farmer, Hazaribagh</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Profit calculator showed me the exact ROI. Now I plan my investments better and track profits accurately."</p>
+                        <div class="success-highlight">
+                            <span>25% better planning</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="farmer-avatar">
+                            <div class="farmer-avatar-placeholder" style="background: #8bc34a; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.2rem;">DK</div>
+                        </div>
+                        <div class="farmer-info">
+                            <h4>Deepak Kumar</h4>
+                            <p>Multi-crop Farmer, Deoghar</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"The AI recommendations helped me diversify crops. Now I grow 4 different crops and my risk is minimized."</p>
+                        <div class="success-highlight">
+                            <span>Risk reduced by 60%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="video-testimonials">
+                <h3>Video Success Stories</h3>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-thumbnail-placeholder" style="background: linear-gradient(135deg, #2e7d32, #4caf50); width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; border-radius: 8px;">
+                                <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <span style="position: absolute; bottom: 20px;">Farm Success Story</span>
+                            </div>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>From Loss to Profit</h4>
+                            <p>How Ramesh turned his failing farm into a success story</p>
+                            <span class="video-duration">3:45</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-thumbnail-placeholder" style="background: linear-gradient(135deg, #4caf50, #8bc34a); width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; border-radius: 8px;">
+                                <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <span style="position: absolute; bottom: 20px;">Organic Farming</span>
+                            </div>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>Organic Success</h4>
+                            <p>Meera's journey to becoming a certified organic farmer</p>
+                            <span class="video-duration">4:20</span>
+                        </div>
+                    </div>
+                    
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-thumbnail-placeholder" style="background: linear-gradient(135deg, #8bc34a, #2e7d32); width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; border-radius: 8px;">
+                                <i class="fas fa-video" style="font-size: 3rem; margin-bottom: 10px;"></i>
+                                <span style="position: absolute; bottom: 20px;">Tech Adoption</span>
+                            </div>
+                            <div class="play-button">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h4>Technology Adoption</h4>
+                            <p>Young farmer's digital transformation journey</p>
+                            <span class="video-duration">2:55</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title" data-en="Contact Us" data-hi="हमसे संपर्क करें" data-ho="𑣟𑣞𑣮𑣞𑣇 𑣚𑣮𑣥𑣨𑣙">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3 data-en="Address" data-hi="पता" data-ho="𑢫𑣞𑢪">Address</h3>
+                            <p>Department of Agriculture, Government of Jharkhand<br>Nepal House, Doranda, Ranchi - 834002</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3 data-en="Phone" data-hi="फोन" data-ho="𑣤𑣠">Phone</h3>
+                            <p>+91 651 2490208</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3 data-en="Email" data-hi="ईमेल" data-ho="𑣤𑣮𑣩𑣉">Email</h3>
+                            <p>smartcroppredictor@jharkhand.gov.in</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="feedback-form">
+                        <div class="form-group">
+                            <label for="name" data-en="Name" data-hi="नाम" data-ho="𑣠𑣞𑣮">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-en="Email" data-hi="ईमेल" data-ho="𑣤𑣮𑣩𑣉">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-en="Message" data-hi="संदेश" data-ho="𑢪𑣠𑣟𑣞𑣂">Message</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" data-en="Send Message" data-hi="संदेश भेजें" data-ho="𑢪𑣠𑣟𑣞𑣂 𑣇𑣩𑣉">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><i class="fas fa-seedling"></i> Smart Crop Predictor</h3>
+                    <p>by Code Spark - AI-Based Crop Recommendation System</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#recommendation">Get Recommendation</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Connect With Us</h3>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Smart Crop Predictor by Code Spark | Government of Jharkhand. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
